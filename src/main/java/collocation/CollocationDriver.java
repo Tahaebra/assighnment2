@@ -48,6 +48,7 @@ public class CollocationDriver {
         conf2.set("stopwords", stopwordsPath);
         Job bigramJob = Job.getInstance(conf2, "Bigram Count per Decade");
         bigramJob.setJarByClass(CollocationDriver.class);
+         
 
         bigramJob.setMapperClass(BigramCount.MapperClass.class);
         bigramJob.setReducerClass(BigramCount.ReducerClass.class);
@@ -71,6 +72,9 @@ public class CollocationDriver {
 
         llrJob.setMapperClass(LLRTop100.MapperClass.class);
         llrJob.setReducerClass(LLRTop100.ReducerClass.class);
+
+        llrJob.setPartitionerClass(LLRTop100.DecadePartitioner.class);
+        llrJob.setNumReduceTasks(5);
 
         llrJob.setMapOutputKeyClass(Text.class);
         llrJob.setMapOutputValueClass(Text.class);

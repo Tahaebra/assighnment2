@@ -2,7 +2,8 @@ import org.apache.hadoop.io.LongWritable;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.mapreduce.Mapper;
 import org.apache.hadoop.mapreduce.Reducer;
-
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Partitioner;
 import java.io.IOException;
 import java.util.PriorityQueue;
 
@@ -67,6 +68,17 @@ public class LLRTop100 {
             }
         }
     }
+
+/* ---------- Partitioner Classes ---------- */
+
+public static class DecadePartitioner
+        extends org.apache.hadoop.mapreduce.Partitioner<Text, Text> {
+
+    @Override
+    public int getPartition(Text key, Text value, int numPartitions) {
+        return Math.abs(key.hashCode()) % numPartitions;
+    }
+}
 
     /* ---------- Helper Classes ---------- */
     private static class Pair implements Comparable<Pair> {
